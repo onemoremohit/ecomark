@@ -2,7 +2,19 @@
 
 🌐 **Live Deployment:** [https://ecomark-carbon-registry.web.app](https://ecomark-carbon-registry.web.app)
 
-Welcome to **EcoMark**, an investor-ready, compliance-grade carbon transparency platform engineered for India's industrial sector. It implements verifiable carbon accounting aligned with **IPCC AR5**, **ISO 14064-1**, **SEBI BRSR**, **BEE PAT**, and **EU CBAM** — running entirely in the browser with full `localStorage` persistence and zero server setup.
+Welcome to **EcoMark**, an investor-ready, compliance-grade carbon transparency platform engineered for the **2026–2031 net-zero trade transition**. It implements verifiable carbon accounting aligned with **IPCC AR5**, **ISO 14064-1**, **SEBI BRSR**, **BEE PAT**, **India CCTS**, and **EU CBAM / Digital Product Passports (DPP)** — running entirely in the browser with full `localStorage` persistence and zero server setup.
+
+---
+
+## 🏆 Hack2skill PromptWars × Synarch — "The Future We Need" (2026–2031)
+
+| Challenge Pillar | EcoMark Implementation |
+|---|---|
+| **1. The Future Problem (2026–2031)** | Between 2026 and 2031, **EU CBAM** (€50–€100/t carbon border tariffs), **EU Digital Product Passports (DPP)**, and **India's CCTS** will automatically penalize or delist manufacturers that cannot prove per-unit embedded carbon—while consumers face unchecked greenwashing. |
+| **2. Who Is Affected & Why Existing Tools Fail** | **63M+ MSMEs & export factories** lack expensive ERP/ESG teams (₹15L+/yr), and **consumers/procurement teams** have no instant point-of-sale way to verify sustainability claims. |
+| **3. The EcoMark Solution** | **Two Doors, One Carbon Ledger**: (a) an 8-minute utility-bill-to-IPCC-grade reporting portal with **fuel-switching AI recommendations**, **SBTi trajectory**, and **Eco-Coin (ECT)** incentives; (b) a **tamper-evident WORM regulator audit trail**; and (c) a **zero-login Public DPP & QR Label Registry** for buyers. |
+| **4. Interactive Future Impact** | Try the **5-Year Carbon Border & Net-Zero Impact Simulator** directly on `index.html`, or use **1-Click Instant Demo Access** on `index.html` / `login.html` to inspect the Enterprise, Regulator, and Consumer portals in seconds. |
+| **5. 5-Year Societal & Economic Impact** | Protects MSME exporters from CBAM border tariffs, accelerates industrial fuel switching (e.g., Coal → Renewable Grid **−83% CO₂e**, Furnace Oil → Natural Gas **−35% CO₂e**), and turns verified decarbonization into consumer trust. |
 
 ---
 
