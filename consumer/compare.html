@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8"/>
+    <meta name="referrer" content="strict-origin-when-cross-origin"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>Compare Product Footprints | EcoMark Public Registry</title>
     <meta name="description" content="Compare verified industrial products side-by-side or scan a product photo for an instant AI-powered carbon market analysis. View CO₂e scores, gas breakdowns, and market averages."/>
@@ -156,7 +157,7 @@
     </div>
 </header>
 
-<main class="flex-grow max-w-container-max mx-auto w-full px-4 md:px-12 py-8">
+<main role="main" class="flex-grow max-w-container-max mx-auto w-full px-4 md:px-12 py-8">
 
     <!-- ── Hero Heading ── -->
     <div class="text-center mb-6">
@@ -434,7 +435,7 @@
                             oninput="saveApiKey(this.value)"/>
                         <p class="text-[11px] text-text-muted leading-snug">
                             Key is stored in sessionStorage only (cleared when you close this tab). 
-                            Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" class="text-primary font-bold hover:underline">aistudio.google.com</a>.
+                            Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-primary font-bold hover:underline">aistudio.google.com</a>.
                             Without a key, a smart demo simulation runs instead.
                         </p>
                     </div>
@@ -553,7 +554,7 @@
     <div class="flex items-center gap-2">
         <span class="material-symbols-outlined text-primary icon-fill">eco</span>
         <span class="font-bold text-primary">EcoMark</span>
-        <span class="text-text-muted text-xs ml-3">© 2024 EcoMark Industrial Carbon Accounting</span>
+        <span class="text-text-muted text-xs ml-3">© 2026 EcoMark Industrial Carbon Accounting</span>
     </div>
     <div class="flex gap-4 text-xs text-text-muted">
         <a href="../index.html" class="hover:text-primary transition-colors">Home</a>

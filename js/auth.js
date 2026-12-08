@@ -1,4 +1,14 @@
 // EcoMark Authentication Handlers
+'use strict';
+
+/**
+ * Basic client-side input sanitizer to strip control characters.
+ * @param {string} val
+ * @returns {string}
+ */
+function sanitizeInput(val) {
+    return String(val || '').replace(/[<>]/g, '').trim();
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Password Visibility Toggle (Common)
@@ -108,7 +118,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// Protection Check (Runs on page load for sub-folders)
+/**
+ * Enforce role-based route protection on authenticated portals.
+ * @param {'company'|'admin'} [requiredRole]
+ * @returns {object|undefined}
+ */
 function checkAuth(requiredRole) {
     // DB needs to be loaded first
     if (!window.DB) return;

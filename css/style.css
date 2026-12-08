@@ -23,3 +23,20 @@
 html {
     scroll-behavior: smooth;
 }
+
+/* Accessibility: High-contrast keyboard focus ring */
+:focus-visible {
+    outline: 2px solid #006036;
+    outline-offset: 2px;
+}
+
+/* Accessibility & Efficiency: Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

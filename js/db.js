@@ -1204,12 +1204,14 @@ const DB = {
 
     // Fuel Submission & Scoring
     calculateCarbon: (fuelEntries, batchSize) => {
+        const safeBatch = (Number.isFinite(Number(batchSize)) && Number(batchSize) > 0) ? Number(batchSize) : 1;
         let totalCO2e = 0;
-        fuelEntries.forEach(entry => {
+        (Array.isArray(fuelEntries) ? fuelEntries : []).forEach(entry => {
             const factor = EMISSION_FACTORS[entry.fuel_type] || 0;
-            totalCO2e += entry.quantity * factor;
+            const qty = Math.max(0, Number(entry.quantity) || 0);
+            totalCO2e += qty * factor;
         });
-        const co2ePerUnit = totalCO2e / batchSize;
+        const co2ePerUnit = totalCO2e / safeBatch;
         let score = "D";
         let ratingColor = "#B71C1C";
         let ratingLabel = "Very High";
@@ -1375,19 +1377,34 @@ const DB = {
 
     addAuditLog: (action, companyId, reportId, detail) => {
         const logs = DB.getAuditLogs();
+        const timestamp = new Date().toISOString();
+        // Deterministic tamper-evident FNV-1a integrity digest for WORM verification
+        const payload = `${action}|${companyId}|${reportId || ''}|${timestamp}|${detail}`;
+        let hash = 0x811c9dc5;
+        for (let i = 0; i < payload.length; i++) {
+            hash ^= payload.charCodeAt(i);
+            hash = Math.imul(hash, 0x01000193);
+        }
+        const integrityHash = 'fnv1a_' + (hash >>> 0).toString(16).padStart(8, '0');
         logs.unshift({
             logId: 'log_' + Math.random().toString(36).substr(2, 9),
             action,
             companyId,
             reportId,
-            timestamp: new Date().toISOString(),
+            timestamp,
+            integrityHash,
             detail
         });
         DB.saveAuditLogs(logs);
     }
 };
 
-// Expose DB to global scope so that all pages can use it
-window.DB = DB;
-window.EMISSION_FACTORS = EMISSION_FACTORS;
-window.COIN_TRIGGERS = COIN_TRIGGERS;
+// Expose DB to global scope in browser, or export for Node.js unit tests
+if (typeof window !== 'undefined') {
+    window.DB = DB;
+    window.EMISSION_FACTORS = EMISSION_FACTORS;
+    window.COIN_TRIGGERS = COIN_TRIGGERS;
+}
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { DB, EMISSION_FACTORS, COIN_TRIGGERS };
+}

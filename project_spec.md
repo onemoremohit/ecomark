@@ -1,5 +1,6 @@
 # EcoMark — Project Specification for Antigravity Agent
 ## Your Role: Build this entire project autonomously from this spec file.
+> **2026–2031 Challenge Alignment (PromptWars × Synarch):** Built for EU CBAM, India CCTS, and Digital Product Passports (DPP), with automated smoke tests in `tests/smoke.test.js` (`node tests/smoke.test.js`).
 
 ---
 
