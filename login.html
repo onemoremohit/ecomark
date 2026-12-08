@@ -3,8 +3,12 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="referrer" content="strict-origin-when-cross-origin"/>
+    <meta http-equiv="X-Content-Type-Options" content="nosniff"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>Login | EcoMark Industrial Carbon Accounting</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com"/>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
@@ -110,6 +114,7 @@
     </style>
 </head>
 <body class="font-body-md text-on-surface min-h-screen flex flex-col font-sans">
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
 <header class="w-full px-margin-mobile md:px-margin-desktop py-4 flex justify-between items-center border-b border-surface-border bg-surface">
     <a href="index.html" class="flex items-center gap-3 hover:opacity-85 transition-opacity">
@@ -122,7 +127,7 @@
     </div>
 </header>
 
-<main role="main" class="flex-grow flex items-center justify-center px-margin-mobile py-stack-lg">
+<main id="main-content" role="main" class="flex-grow flex items-center justify-center px-margin-mobile py-stack-lg">
     <div class="max-w-[1200px] w-full grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
         <!-- Left Side: Brand Identity -->
         <div class="hidden lg:flex flex-col space-y-stack-lg pr-stack-lg">
@@ -172,7 +177,7 @@
                 </div>
 
                 <!-- Error Notification Banner -->
-                <div id="errorBanner" class="hidden mb-4 p-4 bg-error-container text-on-error-container rounded-lg border border-red-200 flex items-start gap-3">
+                <div id="errorBanner" role="alert" aria-live="polite" class="hidden mb-4 p-4 bg-error-container text-on-error-container rounded-lg border border-red-200 flex items-start gap-3">
                     <span class="material-symbols-outlined text-error">error</span>
                     <div class="font-label-md text-label-md" id="errorMessage">Invalid email or password.</div>
                 </div>
@@ -182,7 +187,7 @@
                         <label class="font-label-md text-label-md text-on-surface-variant block font-medium" for="email">Institutional Email</label>
                         <div class="relative">
                             <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">corporate_fare</span>
-                            <input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border border-surface-border rounded-lg font-body-md text-on-surface input-focus-ring transition-all" id="email" name="email" placeholder="e.g. company1@ecomark.com" required type="email"/>
+                            <input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border border-surface-border rounded-lg font-body-md text-on-surface input-focus-ring transition-all" id="email" name="email" autocomplete="email" placeholder="e.g. company1@ecomark.com" required type="email"/>
                         </div>
                     </div>
                     <div class="space-y-stack-sm">
@@ -192,7 +197,7 @@
                         </div>
                         <div class="relative">
                             <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">lock</span>
-                            <input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border border-surface-border rounded-lg font-body-md text-on-surface input-focus-ring transition-all" id="password" name="password" placeholder="••••••••" required type="password"/>
+                            <input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border border-surface-border rounded-lg font-body-md text-on-surface input-focus-ring transition-all" id="password" name="password" autocomplete="current-password" placeholder="••••••••" required type="password"/>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 pt-2">

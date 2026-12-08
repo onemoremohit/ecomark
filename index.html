@@ -3,9 +3,13 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="referrer" content="strict-origin-when-cross-origin"/>
+    <meta http-equiv="X-Content-Type-Options" content="nosniff"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>EcoMark — Industrial Carbon Transparency Platform | IPCC-Grade CO2e Accounting</title>
     <meta name="description" content="EcoMark is India's enterprise-grade carbon accounting platform, aligned with ISO 14064, GHG Protocol, and CSRD mandates. Register your facility, score products, and earn ESG incentives."/>
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com"/>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
@@ -161,6 +165,7 @@
     </style>
 </head>
 <body class="bg-background text-on-background antialiased min-h-screen flex flex-col font-body-md font-sans">
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
 <!-- TopAppBar -->
 <header class="bg-white/95 backdrop-blur-md w-full border-b border-surface-border flex justify-between items-center px-6 md:px-12 py-4 sticky top-0 z-40 shadow-sm">
@@ -184,7 +189,7 @@
     </div>
 </header>
 
-<main role="main" class="flex-grow flex flex-col items-center">
+<main id="main-content" role="main" class="flex-grow flex flex-col items-center">
 
     <!-- ═══ DUAL-AUDIENCE TWO-DOOR HERO SECTION ═══ -->
     <section class="w-full gradient-hero py-12 md:py-20 px-6 md:px-12 border-b border-surface-border">
@@ -407,7 +412,7 @@
                 </div>
 
                 <!-- Live Output Cards -->
-                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4" aria-live="polite">
                     <div class="p-5 rounded-xl bg-[#e8f5e9] border border-[#c8e6c9]">
                         <p class="text-[11px] font-bold uppercase tracking-wider text-[#1B5E20] mb-1">5-Year CO₂e Abated (2026–2031)</p>
                         <div id="simCo2Saved" class="text-2xl md:text-3xl font-extrabold text-[#006036]">—</div>

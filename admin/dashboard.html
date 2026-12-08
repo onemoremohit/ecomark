@@ -3,8 +3,12 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="referrer" content="strict-origin-when-cross-origin"/>
+    <meta http-equiv="X-Content-Type-Options" content="nosniff"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>EcoMark - Regulator Dashboard</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com"/>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
@@ -88,6 +92,7 @@
     </style>
 </head>
 <body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col lg:flex-row font-sans" style="font-family:'Inter',sans-serif;">
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
 <!-- Navigation Drawer (Regulator Desktop) -->
 <nav class="hidden lg:flex flex-col h-screen sticky top-0 w-64 border-r border-surface-border bg-surface shrink-0 z-50">
@@ -240,7 +245,7 @@
     </div>
 
     <!-- Main Canvas -->
-    <main role="main" class="flex-1 p-4 md:p-12 bg-surface overflow-y-auto">
+    <main id="main-content" role="main" class="flex-1 p-4 md:p-12 bg-surface overflow-y-auto">
         <div class="max-w-container-max mx-auto space-y-6">
 
             <!-- Page Header -->

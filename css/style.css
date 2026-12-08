@@ -24,6 +24,24 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Accessibility: Skip-to-content link for keyboard & screen reader users */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 100;
+    background: #006036;
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+}
+.skip-link:focus {
+    left: 12px;
+}
+
 /* Accessibility: High-contrast keyboard focus ring */
 :focus-visible {
     outline: 2px solid #006036;

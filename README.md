@@ -16,6 +16,18 @@ Welcome to **EcoMark**, an investor-ready, compliance-grade carbon transparency 
 | **4. Interactive Future Impact** | Try the **5-Year Carbon Border & Net-Zero Impact Simulator** directly on `index.html`, or use **1-Click Instant Demo Access** on `index.html` / `login.html` to inspect the Enterprise, Regulator, and Consumer portals in seconds. |
 | **5. 5-Year Societal & Economic Impact** | Protects MSME exporters from CBAM border tariffs, accelerates industrial fuel switching (e.g., Coal → Renewable Grid **−83% CO₂e**, Furnace Oil → Natural Gas **−35% CO₂e**), and turns verified decarbonization into consumer trust. |
 
+### 📋 Submission Summary (Required Overview)
+- **Chosen Vertical:** **Climate & Sustainability** (2026–2031 Industrial Carbon Transparency, EU CBAM Readiness & Digital Product Passports), with secondary alignment to **Digital Safety & Security** (tamper-evident WORM audit ledger).
+- **Approach & Logic:** Converts raw factory utility bills into IPCC AR5 Scope 1 & 2 footprints (`CO₂e = Σ(quantity × emission_factor)`), assigns A+–D intensity grades, runs a **context-aware Fuel-Switching & Policy Decision Assistant** (`submit-report.html` & `policy-guide.html`) tailored to each facility's fuel mix and grade, and closes the behavioral loop with **Eco-Coin (ECT)** rewards and **QR Digital Product Passports**.
+- **How the Solution Works:** Runs 100% client-side across three portals (**Enterprise**, **Regulator**, **Public Consumer Registry**) backed by `js/db.js` (`localStorage` + FNV-1a integrity-hashed audit logs) and `js/utils.js` (XSS escaping + debounced search). Judges can test any portal in one click from `index.html` or `login.html`.
+- **Assumptions Made:** (1) `localStorage` + `sessionStorage` simulate Firestore/Firebase Auth for zero-setup evaluation; (2) India grid average emission factor is `0.82 kg CO₂e/kWh` (CEA/IPCC AR5); (3) 5-year CBAM tariff shield simulation assumes `€75/t` average border carbon price; (4) seeded accounts (`company1..20@ecomark.com`, `admin@ecomark.com`) are demo-only credentials.
+
+### 🧪 Automated Testing
+Run the zero-dependency Node.js test suite (`db`, `utils`, `html-audit`, and `smoke` checks):
+```bash
+npm test
+```
+
 ---
 
 ## 🛠️ Tech Stack & Architecture

@@ -1,0 +1,18 @@
+{
+  "name": "ecomark-carbon-registry",
+  "version": "2.0.0",
+  "description": "EcoMark — 2026-2031 Industrial Carbon Transparency & Digital Product Passport Platform",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:smoke": "node tests/smoke.test.js"
+  },
+  "keywords": [
+    "carbon-accounting",
+    "ipcc-ar5",
+    "eu-cbam",
+    "digital-product-passport",
+    "sustainability"
+  ],
+  "license": "MIT"
+}

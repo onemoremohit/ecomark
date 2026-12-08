@@ -1396,6 +1396,29 @@ const DB = {
             detail
         });
         DB.saveAuditLogs(logs);
+    },
+
+    /**
+     * Verify integrity hashes on all audit log entries that carry one.
+     * @returns {{ total: number, verified: number, tampered: number }}
+     */
+    verifyAuditIntegrity: () => {
+        const logs = DB.getAuditLogs();
+        let verified = 0;
+        let tampered = 0;
+        logs.forEach(entry => {
+            if (!entry.integrityHash) return;
+            const payload = `${entry.action}|${entry.companyId}|${entry.reportId || ''}|${entry.timestamp}|${entry.detail}`;
+            let hash = 0x811c9dc5;
+            for (let i = 0; i < payload.length; i++) {
+                hash ^= payload.charCodeAt(i);
+                hash = Math.imul(hash, 0x01000193);
+            }
+            const expected = 'fnv1a_' + (hash >>> 0).toString(16).padStart(8, '0');
+            if (entry.integrityHash === expected) verified++;
+            else tampered++;
+        });
+        return { total: logs.length, verified, tampered };
     }
 };
 
